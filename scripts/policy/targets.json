@@ -1,0 +1,176 @@
+{
+  "description": "에듀링커 생태계 정책 정본(edupass-policy.json)을 전파·검사하는 대상 저장소 목록",
+  "defaultPatterns": [
+    {
+      "re": "2026년까지[^\"\\n]{0,20}(무료|전 기능)",
+      "why": "런처 유료 기능 무료 기한은 정본 beta.launcherPaidFreeUntil(2027-04-30)에서만 나온다"
+    },
+    {
+      "re": "2026 무료",
+      "why": "런처 유료 기능 무료 기한은 정본 beta.launcherPaidFreeUntil(2027-04-30)에서만 나온다"
+    },
+    {
+      "re": "2026학년도까지[^\"\\n]{0,12}무료",
+      "why": "런처 유료 기능 무료 기한은 정본 beta.launcherPaidFreeUntil(2027-04-30)에서만 나온다"
+    },
+    {
+      "re": "부분 유료화",
+      "why": "런처 유료 기능 무료 기한은 정본 beta.launcherPaidFreeUntil(2027-04-30)에서만 나온다"
+    },
+    {
+      "re": "2026-12-31",
+      "why": "런처 유료 기능 무료 기한은 정본 beta.launcherPaidFreeUntil(2027-04-30)에서만 나온다"
+    }
+  ],
+  "targets": {
+    "edulinker-sync-server": {
+      "repo": "neohum/edulinker-sync-server",
+      "localHint": "project2026/edulinker/sync-server",
+      "vendored": "policy/edupass-policy.json",
+      "generated": [
+        {
+          "lang": "go",
+          "pkg": "main",
+          "path": "policy_gen.go"
+        }
+      ],
+      "scan": {
+        "paths": [
+          "*.go"
+        ],
+        "literals": [
+          4900,
+          44000,
+          5500,
+          55000,
+          9900,
+          89000
+        ]
+      }
+    },
+    "edulinker-web-service": {
+      "repo": "neohum/edulinker_web_service",
+      "localHint": "project2026/edulinker/web_service",
+      "vendored": "src/lib/edupass-policy.json",
+      "generated": [
+        {
+          "lang": "ts",
+          "path": "src/lib/edupass-policy.gen.ts"
+        }
+      ],
+      "scan": {
+        "paths": [
+          "src/**/*.{ts,tsx,json}",
+          "public/**/*.js"
+        ],
+        "exclude": [
+          "public/legal/**",
+          "src/lib/legal-documents-data.ts",
+          "src/components/legal/**",
+          "src/lib/legal-notices.ts",
+          "src/components/legal/TermsAmendmentNotice.tsx",
+          "tests/legal-terms-amendment.test.tsx"
+        ],
+        "literals": [
+          9900,
+          89000,
+          99000,
+          5500,
+          55000,
+          71200,
+          1800000,
+          1980000
+        ],
+        "excludeWhy": {
+          "src/lib/legal-notices.ts": "약관 개정 공지는 변경 전 문구를 일부러 인용한다"
+        }
+      }
+    },
+    "all-market-launcher": {
+      "repo": "neohum/all_market",
+      "localHint": "all_market",
+      "vendored": "apps/launcher-test/frontend/src/lib/edupass-policy.json",
+      "generated": [
+        {
+          "lang": "ts",
+          "path": "apps/launcher-test/frontend/src/lib/edupass-policy.gen.ts"
+        },
+        {
+          "lang": "knowledge",
+          "path": "packages/edu-taxonomy-engine/src/vector/policy-knowledge.gen.ts"
+        },
+        {
+          "lang": "ts",
+          "path": "apps/classmanager/frontend/src/lib/edupass-policy.gen.ts"
+        },
+        {
+          "lang": "ts",
+          "path": "apps/classmanager-test/frontend/src/lib/edupass-policy.gen.ts"
+        },
+        {
+          "lang": "ts",
+          "path": "apps/next/frontend/src/lib/edupass-policy.gen.ts"
+        },
+        {
+          "lang": "ts",
+          "path": "apps/educanvas/src/lib/edupass-policy.gen.ts"
+        }
+      ],
+      "scan": {
+        "paths": [
+          "data/**/*.json",
+          "apps/**/src/**/*.{ts,tsx}",
+          "packages/edu-taxonomy-engine/src/**/*.ts"
+        ],
+        "literals": [
+          9900,
+          89000,
+          5500,
+          55000,
+          12000,
+          130000,
+          66000,
+          25000,
+          220000
+        ],
+        "exclude": [
+          "apps/web/src/lib/format/korean-won.ts"
+        ],
+        "excludeWhy": {
+          "apps/web/src/lib/format/korean-won.ts": "숫자→한글 금액 변환 유틸의 예시 주석(요금이 아님)"
+        }
+      }
+    },
+    "cloud-school": {
+      "repo": "neohum/cloud-school",
+      "localHint": "../orca/cloud-school",
+      "vendored": "internal/core/policy/edupass-policy.json",
+      "generated": [
+        {
+          "lang": "go",
+          "pkg": "core",
+          "path": "internal/core/policy_gen.go"
+        }
+      ],
+      "scan": {
+        "paths": [
+          "data/**/*.json",
+          "web/templates/**/*.html"
+        ],
+        "literals": [],
+        "note": "가격 리터럴은 cloud-school 의 TestNoPriceLiteralsOutsideTheCatalog 가 검사하므로 literals 는 비워 두고, 구 베타 문구 패턴만 스캔한다"
+      }
+    },
+    "create-agent-harness": {
+      "repo": "neohum/create-agent-harness",
+      "localHint": "create-agent-harness",
+      "vendored": "template/policy/edupass-policy.json",
+      "generated": [],
+      "scan": {
+        "paths": [],
+        "literals": []
+      },
+      "vendoredTools": "template/scripts/policy"
+    }
+  }
+}
